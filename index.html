@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Piece Treasure Hunt Adventure</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="assets/straw-hat-logo.png" alt="Straw Hat Pirates" class="logo-img">
+                    <span class="logo-text">Treasure Hunt</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#map" class="nav-link">Treasure Map</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#leaderboard" class="nav-link">Leaderboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#profile" class="nav-link">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <button id="auth-btn" class="auth-button">Login</button>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Set Sail for Adventure!</h1>
+                    <p class="hero-subtitle">Join the greatest treasure hunt in the Grand Line</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="start-adventure">Start Your Journey</button>
+                        <button class="btn btn-secondary" id="learn-more">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="assets/one-piece-ship.png" alt="Pirate Ship" class="ship-img sailing-ship">
+                    <div class="jolly-roger" style="position: absolute; top: 20px; right: 20px;"></div>
+                    <div class="compass floating" style="position: absolute; bottom: 20px; left: 20px;"></div>
+                </div>
+            </div>
+            <div class="ocean-waves"></div>
+            <div class="seagull" style="animation-delay: 5s;"></div>
+            <div class="parrot" style="animation-delay: 15s;"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Adventure Awaits</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Explore the Map</h3>
+                        <p>Navigate through mysterious islands and discover hidden treasures using GPS-based locations.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>Team Up</h3>
+                        <p>Join forces with fellow pirates in real-time multiplayer treasure hunting adventures.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏆</div>
+                        <h3>Compete</h3>
+                        <p>Climb the leaderboards and prove you're the greatest treasure hunter in the Grand Line.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧩</div>
+                        <h3>Solve Puzzles</h3>
+                        <p>Test your knowledge with One Piece trivia and challenging puzzles to unlock treasures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Sections (Initially Hidden) -->
+        <section id="map" class="map-section hidden">
+            <div class="container">
+                <h2 class="section-title">Treasure Map</h2>
+                <div id="treasure-map" class="treasure-map-container">
+                    <!-- Map will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="leaderboard" class="leaderboard-section hidden">
+            <div class="container">
+                <h2 class="section-title">Pirate Leaderboard</h2>
+                <div id="leaderboard-container" class="leaderboard-container">
+                    <!-- Leaderboard will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="profile" class="profile-section hidden">
+            <div class="container">
+                <h2 class="section-title">Pirate Profile</h2>
+                <div id="profile-container" class="profile-container">
+                    <!-- Profile will be loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>One Piece Treasure Hunt</h3>
+                    <p>Embark on the greatest adventure in the Grand Line!</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#map">Treasure Map</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                        <li><a href="#profile">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Discord</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Reddit</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 One Piece Treasure Hunt Adventure. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="auth-container">
+                <!-- Authentication forms will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Firebase Configuration (must load first) -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/firebase-auth.js"></script>
+
+    <!-- Application Scripts -->
+    <script type="module" src="js/profile.js"></script>
+    <script type="module" src="js/map.js"></script>
+    <script type="module" src="js/game.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+</body>
+</html>

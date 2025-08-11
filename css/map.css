@@ -1,0 +1,863 @@
+/* One Piece Treasure Hunt - Map Styles */
+
+/* Map Container */
+.treasure-map-view {
+    background: var(--light-cream);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow);
+    border: 3px solid var(--treasure-gold);
+    position: relative;
+}
+
+.map-header {
+    background: var(--gradient-ocean);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.map-header h3 {
+    margin: 0;
+    font-family: 'Pirata One', cursive;
+    font-size: 1.5rem;
+}
+
+.map-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.map-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.map-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Map Canvas */
+.map-canvas {
+    position: relative;
+    height: 500px;
+    background: linear-gradient(135deg, #87ceeb 0%, #4682b4 100%);
+    overflow: hidden;
+}
+
+.map-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+    opacity: 0.1;
+}
+
+.grid-cell {
+    border: 1px solid var(--dark-navy);
+}
+
+.map-markers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Map Markers */
+.map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: all;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.user-marker {
+    z-index: 20;
+}
+
+.marker-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--white);
+    border-radius: 50%;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    border: 3px solid var(--treasure-gold);
+    transition: all 0.3s ease;
+}
+
+.user-marker .marker-icon {
+    background: var(--pirate-red);
+    color: var(--white);
+    animation: pulse 2s infinite;
+}
+
+.treasure-marker .marker-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+.treasure-marker:hover .marker-icon {
+    transform: scale(1.2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.treasure-marker.discovered .marker-icon {
+    background: var(--ocean-blue);
+    opacity: 0.7;
+    animation: none;
+}
+
+.treasure-marker.common .marker-icon {
+    border-color: var(--treasure-gold);
+}
+
+.treasure-marker.rare .marker-icon {
+    border-color: #9333ea;
+    box-shadow: 0 3px 10px rgba(147, 51, 234, 0.3);
+}
+
+.treasure-marker.legendary .marker-icon {
+    border-color: var(--pirate-red);
+    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+    animation: treasure-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes treasure-glow {
+    0% { box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3); }
+    100% { box-shadow: 0 5px 20px rgba(220, 38, 38, 0.6), 0 0 30px rgba(220, 38, 38, 0.3); }
+}
+
+/* Marker Pulse Effect */
+.marker-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--pirate-red);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-ring 2s infinite;
+    opacity: 0;
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Marker Labels */
+.marker-label {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white);
+    padding: 0.5rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--treasure-gold);
+    min-width: 120px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.map-marker:hover .marker-label {
+    opacity: 1;
+}
+
+.treasure-name {
+    font-weight: bold;
+    color: var(--dark-navy);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.treasure-distance {
+    color: #666;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.treasure-points {
+    color: var(--treasure-gold);
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.interaction-hint {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--pirate-red);
+    color: var(--white);
+    padding: 0.25rem 0.5rem;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    animation: bounce 1s infinite;
+    white-space: nowrap;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-5px); }
+    60% { transform: translateX(-50%) translateY(-3px); }
+}
+
+/* Map Legend */
+.map-legend {
+    background: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-around;
+    border-top: 2px solid var(--light-cream);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--dark-navy);
+}
+
+.legend-icon {
+    font-size: 1.2rem;
+}
+
+/* Map Info */
+.map-info {
+    background: var(--dark-navy);
+    color: var(--white);
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+}
+
+.map-info p {
+    margin: 0.25rem 0;
+}
+
+/* Treasure Modal */
+.treasure-modal {
+    max-width: 500px;
+    text-align: center;
+}
+
+.treasure-header {
+    margin-bottom: 2rem;
+}
+
+.treasure-icon-large {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.treasure-description {
+    color: #666;
+    font-style: italic;
+    margin-bottom: 1rem;
+}
+
+.treasure-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem;
+    background: var(--light-cream);
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: var(--dark-navy);
+}
+
+.stat-value {
+    font-weight: bold;
+}
+
+.difficulty-easy { color: #059669; }
+.difficulty-medium { color: #d97706; }
+.difficulty-hard { color: #dc2626; }
+.difficulty-legendary { color: #7c3aed; }
+
+.treasure-actions {
+    text-align: center;
+}
+
+.discovered-message {
+    color: var(--ocean-blue);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.distance-message {
+    color: #666;
+    font-style: italic;
+}
+
+/* Puzzle Modal */
+.puzzle-modal {
+    max-width: 600px;
+}
+
+.puzzle-question {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.puzzle-question h4 {
+    color: var(--dark-navy);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.puzzle-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.puzzle-option {
+    padding: 1rem;
+    background: var(--light-cream);
+    border: 2px solid var(--treasure-gold);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: var(--dark-navy);
+}
+
+.puzzle-option:hover {
+    background: var(--treasure-gold);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading and Error States */
+.map-loading,
+.map-error,
+.map-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 400px;
+    text-align: center;
+    color: var(--dark-navy);
+}
+
+.map-loading .compass-spinner {
+    margin-bottom: 1rem;
+}
+
+.error-icon,
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.map-loading small {
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .map-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .map-controls {
+        justify-content: center;
+    }
+
+    .map-canvas {
+        height: 400px;
+    }
+
+    .map-legend {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .treasure-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .puzzle-options {
+        grid-template-columns: 1fr;
+    }
+
+    .marker-label {
+        font-size: 0.8rem;
+        min-width: 100px;
+        padding: 0.4rem;
+    }
+
+    .treasure-name {
+        font-size: 0.8rem;
+    }
+
+    .treasure-distance,
+    .treasure-points {
+        font-size: 0.7rem;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .marker-icon,
+    .treasure-marker .marker-icon,
+    .marker-pulse,
+    .interaction-hint {
+        animation: none !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .map-canvas {
+        background: #000;
+    }
+    
+    .marker-icon {
+        border-width: 4px;
+    }
+    
+    .grid-cell {
+        border-color: #fff;
+        opacity: 0.3;
+    }
+}
+
+/* Game Interface Styles */
+.treasure-hunt-modal {
+    max-width: 700px;
+    width: 95%;
+}
+
+.hunt-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--light-cream);
+}
+
+.hunt-header h2 {
+    color: var(--dark-navy);
+    margin-bottom: 1rem;
+    font-family: 'Pirata One', cursive;
+}
+
+.treasure-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.treasure-info h3 {
+    color: var(--pirate-red);
+    margin: 0;
+}
+
+.treasure-info p {
+    color: #666;
+    font-style: italic;
+    margin: 0;
+}
+
+.hunt-progress {
+    margin-bottom: 2rem;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-around;
+    background: var(--light-cream);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.progress-stats .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.progress-stats .stat-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.progress-stats .stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--dark-navy);
+    margin-bottom: 0.25rem;
+}
+
+.progress-stats .stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Puzzle Interface */
+.puzzle-container {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 2rem;
+    border: 2px solid var(--ocean-blue);
+}
+
+.puzzle-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.puzzle-header h4 {
+    color: var(--dark-navy);
+    margin-bottom: 0.5rem;
+    font-family: 'Pirata One', cursive;
+}
+
+.puzzle-instruction {
+    color: #666;
+    font-style: italic;
+    margin: 0;
+}
+
+.puzzle-question {
+    background: var(--gradient-ocean);
+    color: var(--white);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.puzzle-question h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 1.4;
+}
+
+.puzzle-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.puzzle-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--light-cream);
+    border: 2px solid var(--treasure-gold);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.puzzle-option:hover:not(:disabled) {
+    background: var(--treasure-gold);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.puzzle-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.puzzle-option.correct {
+    background: #10b981;
+    color: var(--white);
+    border-color: #059669;
+    animation: success-pulse 0.5s ease-in-out;
+}
+
+.puzzle-option.incorrect {
+    background: var(--pirate-red);
+    color: var(--white);
+    border-color: #b91c1c;
+    animation: error-shake 0.5s ease-in-out;
+}
+
+@keyframes success-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes error-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.option-letter {
+    width: 30px;
+    height: 30px;
+    background: var(--white);
+    color: var(--dark-navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.option-text {
+    flex: 1;
+    font-weight: 600;
+}
+
+/* Puzzle Feedback */
+.puzzle-feedback {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feedback {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 10px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.feedback.correct {
+    background: #d1fae5;
+    color: #059669;
+    border: 2px solid #10b981;
+}
+
+.feedback.incorrect {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 2px solid var(--pirate-red);
+}
+
+.feedback.hint {
+    background: #fef3c7;
+    color: #d97706;
+    border: 2px solid #f59e0b;
+}
+
+.feedback-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.feedback h4 {
+    margin: 0.5rem 0;
+    font-weight: bold;
+}
+
+.feedback p {
+    margin: 0;
+}
+
+/* Puzzle Timer */
+.puzzle-timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--dark-navy);
+    color: var(--white);
+    padding: 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.timer-icon {
+    font-size: 1.2rem;
+}
+
+/* Hunt Actions */
+.hunt-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--light-cream);
+}
+
+/* Success/Failure Messages */
+.hunt-success,
+.hunt-failure {
+    text-align: center;
+    padding: 2rem;
+}
+
+.success-animation,
+.failure-animation {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: bounce 1s ease-in-out;
+}
+
+.hunt-success h3 {
+    color: #059669;
+    margin-bottom: 1.5rem;
+    font-family: 'Pirata One', cursive;
+}
+
+.hunt-failure h3 {
+    color: var(--pirate-red);
+    margin-bottom: 1rem;
+    font-family: 'Pirata One', cursive;
+}
+
+.treasure-claimed {
+    background: var(--light-cream);
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.treasure-claimed .treasure-icon {
+    font-size: 2rem;
+}
+
+.treasure-claimed h4 {
+    margin: 0;
+    color: var(--dark-navy);
+}
+
+.points-earned {
+    background: var(--gradient-sunset);
+    color: var(--white);
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.points-value {
+    font-size: 2rem;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.points-label {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.hunt-stats {
+    display: flex;
+    justify-content: space-around;
+    background: var(--white);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 2px solid var(--ocean-blue);
+    margin-top: 1rem;
+}
+
+.hunt-stats .stat {
+    font-size: 0.9rem;
+    color: var(--dark-navy);
+    font-weight: 600;
+}
+
+.encouragement {
+    margin-top: 1.5rem;
+}
+
+.encouragement p {
+    margin: 0.5rem 0;
+    color: #666;
+    font-weight: 600;
+}
+
+/* Responsive Design for Game Interface */
+@media (max-width: 768px) {
+    .treasure-hunt-modal {
+        margin: 1rem;
+        max-width: none;
+    }
+
+    .progress-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .puzzle-options {
+        grid-template-columns: 1fr;
+    }
+
+    .hunt-actions {
+        flex-direction: column;
+    }
+
+    .hunt-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .treasure-claimed {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

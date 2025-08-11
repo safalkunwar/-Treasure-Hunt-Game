@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Connection Test - One Piece Treasure Hunt</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #fbbf24;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status.success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .status.error {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .status.pending {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .config-display {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .instructions {
+            background: rgba(220, 38, 38, 0.2);
+            border: 2px solid #dc2626;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #fbbf24 0%, #dc2626 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .log {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏴‍☠️ Firebase Connection Test</h1>
+        
+        <div class="test-section">
+            <h3>Configuration Status</h3>
+            <div id="config-status">
+                <span>Checking configuration...</span>
+                <span class="status pending">PENDING</span>
+            </div>
+            <div id="config-details" class="config-display" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Firebase Services</h3>
+            <div id="firebase-services">
+                <div>Firebase App: <span id="app-status" class="status pending">PENDING</span></div>
+                <div>Authentication: <span id="auth-status" class="status pending">PENDING</span></div>
+                <div>Firestore: <span id="firestore-status" class="status pending">PENDING</span></div>
+                <div>Realtime Database: <span id="database-status" class="status pending">PENDING</span></div>
+                <div>Storage: <span id="storage-status" class="status pending">PENDING</span></div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Connection Tests</h3>
+            <button class="button" onclick="testFirestoreConnection()">Test Firestore</button>
+            <button class="button" onclick="testAuthConnection()">Test Authentication</button>
+            <button class="button" onclick="testDatabaseConnection()">Test Realtime DB</button>
+            <button class="button" onclick="runHealthCheck()">Health Check</button>
+            <div id="test-results"></div>
+        </div>
+        
+        <div id="setup-instructions" class="instructions" style="display: none;">
+            <h3>⚠️ Setup Required</h3>
+            <p>Your Firebase configuration needs to be updated. Please follow these steps:</p>
+            <ol>
+                <li>Go to <a href="https://console.firebase.google.com/" target="_blank" style="color: #fbbf24;">Firebase Console</a></li>
+                <li>Create a new project or select an existing one</li>
+                <li>Enable Authentication and Firestore Database</li>
+                <li>Copy your configuration from Project Settings</li>
+                <li>Update the <code>firebaseConfig</code> object in <code>js/firebase-config.js</code></li>
+                <li>Refresh this page to test the connection</li>
+            </ol>
+            <p>See <code>FIREBASE_SETUP.md</code> for detailed instructions.</p>
+        </div>
+        
+        <div class="test-section">
+            <h3>Console Log</h3>
+            <div id="console-log" class="log"></div>
+            <button class="button" onclick="clearLog()">Clear Log</button>
+        </div>
+    </div>
+
+    <!-- Firebase Configuration -->
+    <script type="module">
+        import firebaseManager from './js/firebase-config.js';
+        
+        let logContainer;
+        
+        function log(message, type = 'info') {
+            console.log(message);
+            if (logContainer) {
+                const timestamp = new Date().toLocaleTimeString();
+                const color = type === 'error' ? '#ef4444' : type === 'success' ? '#10b981' : '#ffffff';
+                logContainer.innerHTML += `<div style="color: ${color}">[${timestamp}] ${message}</div>`;
+                logContainer.scrollTop = logContainer.scrollHeight;
+            }
+        }
+        
+        function updateStatus(elementId, status, text = null) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.className = `status ${status}`;
+                element.textContent = text || status.toUpperCase();
+            }
+        }
+        
+        async function testConfiguration() {
+            log('Testing Firebase configuration...');
+            
+            try {
+                const isValid = firebaseManager.isConfigValid(firebaseManager.firebaseConfig || {});
+                
+                if (isValid) {
+                    updateStatus('config-status', 'success', 'VALID');
+                    log('✅ Configuration is valid', 'success');
+                    document.getElementById('setup-instructions').style.display = 'none';
+                } else {
+                    updateStatus('config-status', 'error', 'INVALID');
+                    log('❌ Configuration needs setup', 'error');
+                    document.getElementById('setup-instructions').style.display = 'block';
+                }
+                
+                // Show config details
+                const configDetails = document.getElementById('config-details');
+                configDetails.style.display = 'block';
+                configDetails.textContent = JSON.stringify(firebaseManager.firebaseConfig || {}, null, 2);
+                
+            } catch (error) {
+                updateStatus('config-status', 'error', 'ERROR');
+                log(`❌ Configuration error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testFirebaseServices() {
+            log('Testing Firebase services initialization...');
+            
+            try {
+                await firebaseManager.initialize();
+                
+                // Test each service
+                updateStatus('app-status', firebaseManager.app ? 'success' : 'error');
+                updateStatus('auth-status', firebaseManager.auth ? 'success' : 'error');
+                updateStatus('firestore-status', firebaseManager.firestore ? 'success' : 'error');
+                updateStatus('database-status', firebaseManager.database ? 'success' : 'error');
+                updateStatus('storage-status', firebaseManager.storage ? 'success' : 'error');
+                
+                log('✅ Firebase services initialized', 'success');
+                
+            } catch (error) {
+                log(`❌ Firebase initialization failed: ${error.message}`, 'error');
+                updateStatus('app-status', 'error');
+                updateStatus('auth-status', 'error');
+                updateStatus('firestore-status', 'error');
+                updateStatus('database-status', 'error');
+                updateStatus('storage-status', 'error');
+            }
+        }
+        
+        // Global test functions
+        window.testFirestoreConnection = async function() {
+            log('Testing Firestore connection...');
+            try {
+                const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
+                const testDoc = doc(firebaseManager.getFirestore(), 'test', 'connection');
+                await getDoc(testDoc);
+                log('✅ Firestore connection successful', 'success');
+            } catch (error) {
+                log(`❌ Firestore connection failed: ${error.message}`, 'error');
+            }
+        };
+        
+        window.testAuthConnection = async function() {
+            log('Testing Authentication connection...');
+            try {
+                const auth = firebaseManager.getAuth();
+                log(`✅ Auth connection successful. Current user: ${auth.currentUser ? auth.currentUser.email : 'None'}`, 'success');
+            } catch (error) {
+                log(`❌ Auth connection failed: ${error.message}`, 'error');
+            }
+        };
+        
+        window.testDatabaseConnection = async function() {
+            log('Testing Realtime Database connection...');
+            try {
+                const { ref, get } = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js');
+                const testRef = ref(firebaseManager.getDatabase(), 'test');
+                await get(testRef);
+                log('✅ Realtime Database connection successful', 'success');
+            } catch (error) {
+                log(`❌ Realtime Database connection failed: ${error.message}`, 'error');
+            }
+        };
+        
+        window.runHealthCheck = async function() {
+            log('Running health check...');
+            try {
+                const health = await firebaseManager.healthCheck();
+                log(`Health check result: ${JSON.stringify(health, null, 2)}`, health.status === 'healthy' ? 'success' : 'error');
+            } catch (error) {
+                log(`❌ Health check failed: ${error.message}`, 'error');
+            }
+        };
+        
+        window.clearLog = function() {
+            if (logContainer) {
+                logContainer.innerHTML = '';
+            }
+        };
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            logContainer = document.getElementById('console-log');
+            log('🏴‍☠️ Starting Firebase connection test...');
+            
+            await testConfiguration();
+            await testFirebaseServices();
+            
+            log('Test initialization complete. Use the buttons above to run specific tests.');
+        });
+    </script>
+</body>
+</html>
